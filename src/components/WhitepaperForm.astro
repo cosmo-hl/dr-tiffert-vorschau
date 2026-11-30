@@ -22,7 +22,7 @@ const { id, heading } = Astro.props;
       <input id={`email-${id}`} name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="name@unternehmen.de" aria-describedby={`email-${id}-err`} />
       <p class="wp-error" id={`email-${id}-err`} data-error-for="EMAIL" role="alert"></p>
     </div>
-    <div class="wp-hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="wp-hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="hp_feld" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore /></label></div>
     <label class="wp-consent" for={`optin-${id}`}>
       <input id={`optin-${id}`} name="OPT_IN" type="checkbox" value="1" required aria-describedby={`optin-${id}-err`} />
       <span>Ja, senden Sie mir das White Paper. Dr. Alexander Tiffert darf mich außerdem gelegentlich per E-Mail über KI im Führungsalltag und seine Beratungsangebote informieren. Ich kann meine Einwilligung jederzeit über den Abmeldelink in jeder E-Mail widerrufen. Der Versand erfolgt über Brevo (EU), Details in der <a href={u('datenschutz/#white-paper')}>Datenschutzerklärung</a>.</span>
@@ -98,8 +98,9 @@ const { id, heading } = Astro.props;
         var email = form.EMAIL.value.trim(); var ok = true;
         if (!EMAIL_RE.test(email)) { setError(form, 'EMAIL', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'); ok = false; } else setError(form, 'EMAIL', '');
         if (!form.OPT_IN.checked) { setError(form, 'OPT_IN', 'Bitte bestätigen Sie die Einwilligung, damit ich Ihnen das White Paper senden darf.'); ok = false; } else setError(form, 'OPT_IN', '');
-        if (!ok) return;
-        if (form.email_address_check.value) return; // Spam-Schutz
+        if (!ok) { var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
+        // Spam-Schutz: Bots füllen das unsichtbare Feld. Nicht still abbrechen, falls ein Browser es automatisch befüllt hat.
+        if (form.hp_feld.value && form.hp_feld.value.indexOf('@') === -1) return;
         var url = form.getAttribute('data-brevo');
         if (!url) { showSuccess(form, true); return; }
         var btn = form.querySelector('button[type=submit]'); var label = btn.innerHTML;
