@@ -107,7 +107,7 @@ const { id, heading } = Astro.props;
         var data = new FormData();
         data.append('EMAIL', email);
         if (form.VORNAME.value.trim()) data.append('VORNAME', form.VORNAME.value.trim());
-        data.append('OPT_IN', '1'); data.append('email_address_check', ''); data.append('locale', 'de');
+        data.append('email_address_check', ''); data.append('locale', 'de'); data.append('html_type', 'simple');
         // Brevo nimmt Formulare von fremden Seiten an; die Antwort ist nicht lesbar (no-cors), die Anmeldung kommt an.
         fetch(url, { method: 'POST', body: data, mode: 'no-cors' })
           .then(function () { showSuccess(form, false); })
