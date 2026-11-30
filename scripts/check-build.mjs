@@ -16,7 +16,8 @@ for (const file of walk(dist)) {
   const noindex = /<meta name="robots" content="noindex"\s*\/?>/.test(html);
   const redirect = /http-equiv="refresh"/.test(html);
   const is404 = file.endsWith('/404.html');
-  if (redirect || is404) {
+  const isDanke = file.endsWith('/whitepaper/danke/index.html'); // Ziel des Double-Opt-in, bewusst noindex
+  if (redirect || is404 || isDanke) {
     if (!noindex) errors.push('noindex fehlt');
   } else {
     if (noindex) errors.push('noindex auf öffentlicher Seite');

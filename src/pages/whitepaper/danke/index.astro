@@ -1,0 +1,43 @@
+---
+// Ziel der Brevo-Bestätigung (Double-Opt-in): Download des White Papers. Nicht in Suchmaschinen.
+import Base from '../../../layouts/Base.astro';
+import { u, MAIL } from '../../../lib/site';
+import { WHITEPAPER_PDF } from '../../../lib/whitepaper';
+---
+<Base
+  title="Ihr White Paper zum Download"
+  description="Download des White Papers „KI im Managementkontext und Führungsalltag“."
+  noindex
+>
+  <header class="page-hero dark legal-hero">
+    <div class="wrap">
+      <p class="eyebrow">Bestätigung erfolgreich</p>
+      <h1>Vielen Dank. Hier ist Ihr White Paper.</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap measure">
+      <p class="lead">Ihre E-Mail-Adresse ist bestätigt. Das White Paper „KI im Managementkontext und Führungsalltag“ steht für Sie bereit. Den Link bekommen Sie zusätzlich per E-Mail, damit Sie ihn später wiederfinden.</p>
+      <div class="cta-row">
+        <a class="btn" href={u(WHITEPAPER_PDF)} download>White Paper herunterladen (PDF, 2 MB) <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <h2 class="dk-h">So holen Sie am meisten heraus</h2>
+      <ol class="dk-steps">
+        <li>Lesen Sie zuerst Seite 3. Sie fasst das Wichtigste auf einer Seite zusammen.</li>
+        <li>Wählen Sie eine Aufgabe, die Sie jede Woche Zeit kostet.</li>
+        <li>Geben Sie der KI vier Wochen. Kapitel VII zeigt, wie Sie anfangen.</li>
+      </ol>
+
+      <p class="dk-next"><strong>Sie möchten KI mit Ihrer Führungsrunde angehen?</strong><br />Ich freue mich auf ein Gespräch. Schreiben Sie mir an <a href={`mailto:${MAIL}?subject=${encodeURIComponent('Gespräch zu KI im Führungsalltag')}`}>{MAIL}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dk-h { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-top: var(--s4); }
+  .dk-steps { padding-left: 1.3em; }
+  .dk-steps li { margin-bottom: 0.4em; }
+  .dk-next { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+</style>

@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhitepaperForm from '../../components/WhitepaperForm.astro';
+import { u, MAIL } from '../../lib/site';
+
+const KAPITEL = [
+  ['I', 'Verstehen', 'Was ist eigentlich ein Sprachmodell?'],
+  ['II', 'Verstehen', 'Was ist ein KI-System, und wer steht dahinter?'],
+  ['III', 'Verstehen', 'Desktop, Browser, iPhone: Ist das dasselbe?'],
+  ['IV', 'Arbeitsweise', 'Wie strukturiere ich meine Arbeit mit KI?'],
+  ['V', 'Arbeitsweise', 'Was ist ein Agent, und brauche ich dafür Programmierung?'],
+  ['VI', 'Erleben', 'Wie nutze ich KI selbst? Ein Blick in meine Praxis'],
+  ['VII', 'Anfangen', 'Wie fange ich selbst an?'],
+  ['VIII', 'Anfangen', 'Welche Werkzeuge gibt es darüber hinaus?'],
+  ['IX', 'Weiterdenken', 'Wie kann KI im Unternehmen aussehen?'],
+  ['X', 'Absichern', 'Was muss ich rechtlich beachten?'],
+  ['XI', 'Absichern', 'Was kostet das in Euro?'],
+];
+const PUNKTE = [
+  ['Der Nutzen', 'KI entlastet vor allem bei Vorbereitung und Routine: Unterlagen verdichten, Texte entwerfen, Gespräche vorbereiten, wiederkehrende Recherchen. Der Engpass ist selten die Technik, sondern die Arbeitsweise.'],
+  ['Der Einstieg', 'Ein KI-System wählen, etwa Claude oder ChatGPT für rund 20 € im Monat. Das Training mit Ihren Daten abschalten, zwei Abläufe auswählen und vier Wochen erproben.'],
+  ['Die Arbeitsweise', 'Die KI wie einen neuen Mitarbeiter einarbeiten: Projekte mit festen Anweisungen, Skills für wiederkehrende Aufgaben, Agenten für Aufträge in mehreren Schritten.'],
+  ['Ihre Verantwortung', 'Was Sie eingeben und was Sie freigeben, entscheiden Sie. Fakten prüfen, vertrauliche Daten schützen, Entscheidungen selbst treffen.'],
+];
+const SEITEN = [
+  ['seite-03', 'Auf einen Blick: das Wichtigste auf einer Seite', 'Seite 3 des White Papers: die wichtigsten Aussagen auf einer Seite'],
+  ['seite-30', 'Praxis: Wie ein Agent dieses White Paper mit erstellt hat', 'Seite 30 des White Papers: Chat oder Agent, so entstand dieses White Paper'],
+  ['seite-38', 'Einstieg: Ihre ersten Schritte', 'Seite 38 des White Papers: mit den eigenen Aufgaben beginnen'],
+];
+---
+<Base
+  title="White Paper: KI im Managementkontext und Führungsalltag"
+  description="Kostenloses White Paper für Geschäftsführer und Führungskräfte im Mittelstand: elf Fragen und klare Antworten zur Nutzung von KI im Führungsalltag. 56 Seiten mit Praxisbeispielen und Prompt-Vorlagen."
+  ogImagePath="bilder/whitepaper/og-whitepaper.jpg"
+  ogImageAlt="Titelseite des White Papers „KI im Managementkontext und Führungsalltag“"
+>
+  <header class="wp-hero dark">
+    <div class="wrap wp-hero-grid">
+      <div class="wp-hero-text">
+        <p class="eyebrow">Kostenloses White Paper</p>
+        <h1>KI im Management&shy;kontext und Führungs&shy;alltag</h1>
+        <p class="lead">Eine persönliche Einführung in die Nutzung von KI-Anwendungen für Geschäftsführer und Führungskräfte im Mittelstand.</p>
+        <ul class="wp-facts">
+          <li>56 Seiten, PDF</li>
+          <li>11 Fragen, klar beantwortet</li>
+          <li>Praxisbeispiele und Prompt-Vorlagen</li>
+          <li>Stand Dezember 2026</li>
+        </ul>
+        <img class="wp-cover" src={u('bilder/whitepaper/seite-01.jpg')} width="1200" height="675" alt="Titelseite des White Papers „KI im Managementkontext und Führungsalltag“" />
+      </div>
+      <div id="anfordern">
+        <WhitepaperForm id="a" heading="White Paper kostenlos anfordern" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="h-blick">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Auf einen Blick</p>
+        <h2 id="h-blick">Was Sie aus dem White Paper mitnehmen</h2>
+        <p class="lead wp-muted">Kein Technik-Handbuch, sondern ein Überblick für Menschen, die führen.</p>
+      </div>
+      <ol class="wp-points">
+        {PUNKTE.map(([t, text], i) => (
+          <li><span class="wp-num"><span>{String(i + 1).padStart(2, '0')}</span></span><h3>{t}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+      <blockquote class="wp-quote">
+        <p class="eyebrow">Meine wichtigste Empfehlung</p>
+        <p class="display">Beginnen Sie nicht mit dem besten Werkzeug, sondern mit einer Aufgabe, die Sie jede Woche Zeit kostet.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section paper" aria-labelledby="h-inhalt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Inhalt</p>
+        <h2 id="h-inhalt">Elf Fragen, die das White Paper beantwortet</h2>
+        <p class="lead wp-muted">Die Leitfrage: Wie nutze ich KI sinnvoll in meinem Führungsalltag?</p>
+      </div>
+      <ol class="wp-chapters">
+        {KAPITEL.map(([n, g, q]) => (
+          <li><span class="wp-rn">{n}</span><span><span class="wp-grp">{g}</span><span class="wp-q">{q}</span></span></li>
+        ))}
+      </ol>
+      <p class="wp-muted wp-extra">Außerdem: Anhang mit Prompt-Vorlagen für Morgen-Briefing, Gesprächsvorbereitung und Dokumentenprüfung sowie ein Glossar der wichtigsten Begriffe.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-einblick">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Blick ins White Paper</p>
+        <h2 id="h-einblick">Konkret statt abstrakt</h2>
+        <p class="lead wp-muted">Mit Beispielen aus meiner eigenen Arbeit, Schritt-für-Schritt-Anleitungen und Vorlagen, die Sie direkt übernehmen können.</p>
+      </div>
+      <div class="wp-peek">
+        {SEITEN.map(([f, cap, alt]) => (
+          <figure><img src={u(`bilder/whitepaper/${f}.jpg`)} width="1200" height="675" alt={alt} loading="lazy" decoding="async" /><figcaption>{cap}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" aria-labelledby="h-vorwort">
+    <div class="wrap split">
+      <div class="split-head">
+        <p class="eyebrow">Vorwort</p>
+        <h2 id="h-vorwort">Warum ich dieses White Paper geschrieben habe</h2>
+      </div>
+      <div class="split-body measure wp-letter">
+        <p>„Dieses White Paper habe ich zunächst für mich selbst geschrieben. Ich wollte die vielschichtigen Informationen rund um KI sortieren und mir einen Überblick verschaffen.</p>
+        <p>Dabei ist mir aufgefallen: Einige Grundbegriffe und Grundfunktionen bleiben. Wer versteht, was ein Sprachmodell ist, wie es mit ChatGPT oder Claude zusammenhängt und wie man seine Arbeit in Projekten strukturiert, hat eine Basis, auf der jede Weiterentwicklung aufbaut.“</p>
+        <p class="wp-sign">Dr. Alexander Tiffert</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="h-final">
+    <div class="wrap wp-hero-grid wp-final">
+      <div>
+        <p class="eyebrow">Jetzt anfordern</p>
+        <h2 id="h-final">Die KI übersetzt Ihre Gedanken in Ergebnisse. Das Denken, das Urteil und die Verantwortung bleiben bei Ihnen.</h2>
+        <p class="wp-talk">Sie möchten KI gezielt mit Ihrer Führungsrunde angehen? Schreiben Sie mir: <a href={`mailto:${MAIL}?subject=${encodeURIComponent('Gespräch zu KI im Führungsalltag')}`}>{MAIL}</a></p>
+      </div>
+      <WhitepaperForm id="b" heading="White Paper anfordern" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wp-hero { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .wp-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .wp-hero-grid { grid-template-columns: 1fr; } }
+  .wp-hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.4rem); max-width: 15em; margin-bottom: var(--s3); }
+  .wp-hero .lead { color: #d6ded9; max-width: 36ch; }
+  .wp-facts { list-style: none; padding: 0; margin: var(--s3) 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-size: 0.9rem; color: #cbd3cc; }
+  .wp-facts li { display: flex; align-items: center; gap: 0.6rem; }
+  .wp-facts li::before { content: ''; width: 6px; height: 6px; background: var(--gold); flex: none; }
+  .wp-cover { margin-top: var(--s4); max-width: 520px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55); }
+  @media (max-width: 900px) { .wp-cover { display: none; } }
+  .wp-muted { color: var(--ink-2); max-width: var(--measure); }
+  .wp-points { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  @media (max-width: 900px) { .wp-points { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .wp-points { grid-template-columns: 1fr; } }
+  .wp-num { display: flex; align-items: center; margin-bottom: var(--s2); }
+  .wp-num span { background: var(--navy); color: var(--white); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.3rem 0.55rem; }
+  .wp-num::after { content: ''; flex: 1; height: 1px; background: var(--navy); }
+  .wp-points h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 500; color: var(--navy); margin-bottom: var(--s1); }
+  .wp-points p { font-size: 0.95rem; color: var(--ink-2); margin: 0; }
+  .wp-quote { margin: var(--s4) 0 0; background: var(--paper); border-left: 3px solid var(--navy-2); padding: var(--s3) var(--s4); }
+  .wp-quote .eyebrow { margin-bottom: var(--s1); }
+  .wp-quote .display { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); line-height: 1.3; color: var(--navy); margin: 0; }
+  .wp-chapters { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: clamp(2rem, 5vw, 3.5rem); }
+  @media (max-width: 760px) { .wp-chapters { columns: 1; } }
+  .wp-chapters li { break-inside: avoid; display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .wp-rn { font-family: var(--display); font-size: 1.5rem; color: var(--navy-2); line-height: 1.2; }
+  .wp-grp { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
+  .wp-q { font-family: var(--display); font-size: 1.45rem; line-height: 1.25; }
+  .wp-extra { margin-top: var(--s3); font-size: 0.95rem; }
+  .wp-peek { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  @media (max-width: 900px) { .wp-peek { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .wp-peek { grid-template-columns: 1fr; } }
+  .wp-peek figure { margin: 0; }
+  .wp-peek img { border: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgba(0,0,0,0.35); }
+  .wp-peek figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.6rem; }
+  .wp-letter p { font-family: var(--display); font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.55rem); line-height: 1.45; }
+  .wp-sign { font-style: italic; color: var(--navy); }
+  .wp-final { align-items: center; }
+  .wp-final h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .wp-talk { color: #cbd3cc; margin-top: var(--s3); }
+</style>

@@ -7,11 +7,15 @@ interface Props {
   description: string;
   active?: string;
   noindex?: boolean;
+  /** Eigenes Vorschaubild (Pfad relativ zur Website), z. B. für LinkedIn */
+  ogImagePath?: string;
+  ogImageAlt?: string;
 }
-const { title, description, active, noindex = false } = Astro.props;
+const { title, description, active, noindex = false, ogImagePath, ogImageAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const SITE = new URL(Astro.site!).origin + '/';
 const ogImage = new URL('og-bild.jpg', SITE).href;
+const pageOgImage = ogImagePath ? new URL(ogImagePath, SITE).href : ogImage;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -116,10 +120,10 @@ const fullTitle = title === 'Startseite'
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={pageOgImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dr. Alexander Tiffert an der geöffneten Glastür einer Dachterrasse" />
+    <meta property="og:image:alt" content={ogImageAlt ?? 'Dr. Alexander Tiffert an der geöffneten Glastür einer Dachterrasse'} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
